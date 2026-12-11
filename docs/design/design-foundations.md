@@ -126,6 +126,15 @@ Each rule, and the question it raises for every new component.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
 
+## About the designer
+
+| Fact | Value | What it changes |
+|---|---|---|
+| Role | Product designer, new to design system work | The CRD interview explains tokens, tiers and CRD sections as they come up |
+| Platforms | Web, iOS and Android | A CRD's platforms. Each one covers native conventions as well as web |
+| First component | Radio | `tier: core`, `composition: basic` |
+| Challenge style | Gently, with explanation | Each question says why it matters before asking. Reasons are still required |
+
 ---
 
 # Part 2 · Working in Figma
