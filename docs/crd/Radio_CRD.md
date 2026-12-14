@@ -1,7 +1,7 @@
 ---
 id: radio
 name: Radio
-version: 0.1.0
+version: 0.1.1
 format: 2
 lifecycle: requested
 tier: core
@@ -97,8 +97,8 @@ Radio owns no copy: the consumer supplies the label and description.
 * A1: A read-only radio stays in the focus order.
 * A2: A read-only radio announces its label and its checked state.
 * A3: The radio never sets `aria-readonly` itself: its Radio group sets it.
-* [open] A4: The error state on the control is visual only. The Radio group's error message is
-  what assistive technology announces.
+* A4: The error state on the control is visual only. The Radio group's error message is what
+  assistive technology announces.
 
 ## Integration
 
@@ -107,6 +107,7 @@ Radio owns no copy: the consumer supplies the label and description.
 * I1: A radio is always inside a Radio group.
 * I2: The error state comes only from the radio's Radio group.
 * I3: The read-only state comes only from the radio's Radio group.
+* I4: The disabled state comes only from the radio's Radio group.
 
 **Children:** none. The iOS checkmark is an icon.
 
@@ -136,7 +137,6 @@ Radio owns no copy: the consumer supplies the label and description.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Write the Radio group CRD: its legend, arrow keys, error message and read-only, and how it passes error and read-only to each radio | Designer | Before Radio is designed, so error and read-only are designed knowing how they arrive | Open |
 | On iOS, how do the description, error, read-only and the check motion work on the checkmark row, and what does VoiceOver announce? | Designer | Before Radio is designed | Open |
 
 ## Notes
@@ -165,6 +165,10 @@ Radio owns no copy: the consumer supplies the label and description.
   of one design on every platform: follows Apple's Human Interface Guidelines.
 * 2026-12-11: Colours come from the Component token set shared by all controls. Missing states
   are added to it, so one change restyles every control. Each new token is decided at design.
+* 2026-12-14: A4 confirmed: the error is announced once, by the Radio group, not on every
+  option.
+* 2026-12-14: Disabled comes only from the Radio group (I4): an unavailable option is left out
+  of the group, not disabled on its own.
 
 ---
 
