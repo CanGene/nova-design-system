@@ -15,9 +15,9 @@ status:
 figma:
 docs_site:
 related_crds:
-  dependency: []
+  dependency: [radio-group]
   precedent: []
-last_updated: 2026-12-11
+last_updated: 2026-12-14
 ---
 
 # CRD: Radio
@@ -110,7 +110,7 @@ Radio owns no copy: the consumer supplies the label and description.
 
 **Children:** none. The iOS checkmark is an icon.
 
-**Used in:** Radio group (no CRD yet).
+**Used in:** [Radio group](Radio_Group_CRD.md)
 
 ## Ruled out
 
