@@ -1,7 +1,7 @@
 ---
 id: radio
 name: Radio
-version: 0.1.1
+version: 0.1.2
 format: 2
 lifecycle: requested
 tier: core
@@ -17,7 +17,7 @@ docs_site:
 related_crds:
   dependency: [radio-group]
   precedent: []
-last_updated: 2026-12-14
+last_updated: 2026-12-16
 ---
 
 # CRD: Radio
@@ -64,6 +64,7 @@ on web, Android and iOS.
 * F9: The description contains no links, buttons or other interactive elements.
 * F10: On iOS, the radio is a row with the checkmark at its end, and has no control or
   indicator.
+* F11: On iOS, the description is the row's subtitle.
 
 ## States
 
@@ -76,7 +77,10 @@ on web, Android and iOS.
 * S7: Read-only: the radio can be focused but can't be checked.
 * S8: Error: the control shows that the radio's Radio group is in error.
 * S9: S3 to S8 each exist both checked and unchecked.
-* [open] S10: A disabled or read-only radio shows no hover or pressed state.
+* S10: A disabled or read-only radio shows no hover or pressed state.
+* S11: On iOS, the checkmark shows only when the radio is checked.
+* S12: On iOS, the row shows no error state. The Radio group's error message alone shows it.
+* S13: On iOS, a read-only radio looks the same as an enabled one.
 
 ## Behaviour
 
@@ -87,6 +91,7 @@ on web, Android and iOS.
 * B4: On check, the indicator grows from the centre of the control to full size.
 * B5: On uncheck, the indicator shrinks into the centre of the control and disappears.
 * B6: Under reduced motion, the indicator appears and disappears with no animation.
+* B7: On iOS, the checkmark appears and disappears with no animation.
 
 ## Content
 
@@ -99,6 +104,8 @@ Radio owns no copy: the consumer supplies the label and description.
 * A3: The radio never sets `aria-readonly` itself: its Radio group sets it.
 * A4: The error state on the control is visual only. The Radio group's error message is what
   assistive technology announces.
+* A5: On iOS, VoiceOver reads a read-only radio's label, description and checked state,
+  without the button trait.
 
 ## Integration
 
@@ -137,7 +144,6 @@ Radio owns no copy: the consumer supplies the label and description.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| On iOS, how do the description, error, read-only and the check motion work on the checkmark row, and what does VoiceOver announce? | Designer | Before Radio is designed | Open |
 
 ## Notes
 
@@ -169,6 +175,13 @@ Radio owns no copy: the consumer supplies the label and description.
   option.
 * 2026-12-14: Disabled comes only from the Radio group (I4): an unavailable option is left out
   of the group, not disabled on its own.
+* 2026-12-16: On iOS, the row follows native list behaviour (F11, S11, S12, B7), for the same
+  reason as the checkmark row. The error shows only in the Radio group's footer, unlike the red
+  control on web and Android, because iOS rows have no error pattern.
+* 2026-12-16: An iOS read-only row looks enabled and drops the button trait (S13, A5), rather
+  than dimming, so review screens read as the answer given, not as unavailable.
+* 2026-12-16: S10 confirmed: hover and pressed promise an action that a disabled or read-only
+  radio can't take.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: radio-group
 name: Radio group
-version: 0.1.0
+version: 0.1.1
 format: 2
 lifecycle: requested
 tier: core
@@ -17,7 +17,7 @@ docs_site:
 related_crds:
   dependency: [radio]
   precedent: []
-last_updated: 2026-12-14
+last_updated: 2026-12-16
 ---
 
 # CRD: Radio group
@@ -70,7 +70,8 @@ in every state, on web, Android and iOS.
 ## States
 
 * S1: Default.
-* S2: Error: the error message shows, and every radio shows its error state.
+* S2: Error: the error message shows, and on web and Android every radio shows its error
+  state.
 * S3: Read-only: every radio is read-only.
 * S4: Disabled: every radio is disabled, and the legend, required marker and help text show as
   disabled.
